@@ -130,10 +130,8 @@ public class ResourcePackManager {
             controller.load(extension, entry.getValue(), entity);
 
             JsonObject animationsJson = entry.getValue().getJson();
-            boolean hasAnimations = animationsJson.has("animations")
-                    && !animationsJson.getAsJsonObject("animations").entrySet().isEmpty();
-            boolean hasControllers = controller.getJson().has("animation_controllers")
-                    && !controller.getJson().getAsJsonObject("animation_controllers").entrySet().isEmpty();
+            boolean hasAnimations = animationsJson.has("animations") && !animationsJson.getAsJsonObject("animations").entrySet().isEmpty();
+            boolean hasControllers = controller.getJson().has("animation_controllers") && !controller.getJson().getAsJsonObject("animation_controllers").entrySet().isEmpty();
 
             try {
                 if (hasAnimations && !path.toFile().exists()) {

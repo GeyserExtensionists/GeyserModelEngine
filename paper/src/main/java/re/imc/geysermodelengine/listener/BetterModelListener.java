@@ -1,16 +1,13 @@
 package re.imc.geysermodelengine.listener;
 
-import com.ticxo.modelengine.api.entity.EntityDataTrackers;
 import kr.toxicity.model.api.bukkit.BetterModelBukkit;
+import kr.toxicity.model.api.event.CreateDummyTrackerEvent;
 import kr.toxicity.model.api.event.CreateEntityTrackerEvent;
 
-import kr.toxicity.model.api.tracker.EntityTracker;
 import org.bukkit.entity.Entity;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.jetbrains.annotations.NotNull;
 import re.imc.geysermodelengine.GeyserModelEngine;
 import re.imc.geysermodelengine.managers.model.entity.BetterModelEntityData;
 import re.imc.geysermodelengine.managers.model.model.Model;
@@ -29,6 +26,11 @@ public class BetterModelListener implements Listener {
         BetterModelBukkit.platform().eventBus().subscribe(plugin, CreateEntityTrackerEvent.class, event -> {
             plugin.getModelManager().getModelHandler().createModel(event.tracker());
         });
+
+        // WIP for dummy models
+//        BetterModelBukkit.platform().eventBus().subscribe(plugin, CreateDummyTrackerEvent.class, event -> {
+//            plugin.getModelManager().getModelHandler().createModel(event.tracker());
+//        });
     }
 
     @EventHandler

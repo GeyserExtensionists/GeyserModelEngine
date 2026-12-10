@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "re.imc"
-version = "1.0.9"
+version = "1.0.10"
 
 publishing {
     publications {
@@ -40,23 +40,27 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
-    implementation("dev.jorel:commandapi-paper-shade:12.1.0")
+
+    implementation("dev.jorel:commandapi-paper-shade:12.1.0") {
+        isTransitive = false
+    }
 
     compileOnly("com.ticxo.modelengine:ModelEngine:R4.1.0")
-    compileOnly("io.github.toxicity188:bettermodel-api:2.2.0")
-    compileOnly("io.github.toxicity188:bettermodel-bukkit-api:2.2.0")
+    compileOnly("io.github.toxicity188:bettermodel-api:3.6.0")
+    compileOnly("io.github.toxicity188:bettermodel-bukkit-api:3.6.0")
     
     compileOnly(files("libs/geyserutils-spigot-1.0-SNAPSHOT.jar"))
     compileOnly("org.geysermc.floodgate:api:2.2.4-SNAPSHOT")
 
-    implementation("com.github.retrooper:packetevents-spigot:2.14.0")
+    implementation("com.github.retrooper:packetevents-spigot:2.15.0")
+
     implementation("org.bstats:bstats-bukkit:3.0.2")
 
     implementation("org.reflections:reflections:0.10.2")
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
 tasks.compileJava {
