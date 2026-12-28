@@ -7,6 +7,7 @@ import com.ticxo.modelengine.api.model.bone.type.Mount;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import re.imc.geysermodelengine.GeyserModelEngine;
 import re.imc.geysermodelengine.listener.ModelEngineListener;
 import re.imc.geysermodelengine.managers.model.entity.EntityData;
@@ -77,7 +78,14 @@ public class ModelEngineHandler implements ModelHandler {
         model.ifPresent(m -> createModel(modeledEntity, m));
     }
 
-    // TODO ModelEngine canSee impl
+    @Override
+    public boolean canSee(Player player, Object model) {
+        ModeledEntity modeledEntity = ((ActiveModel) model).getModeledEntity();
+        if (modeledEntity == null) return true;
+        if (!(modeledEntity.getBase().getOriginal() instanceof Entity entity)) return true;
+
+        return player.canSee(entity);
+    }
 
     @Override
     public void loadListeners() {

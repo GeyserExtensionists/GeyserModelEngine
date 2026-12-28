@@ -113,6 +113,8 @@ public class ModelEngineTaskHandler implements TaskHandler {
         if (plugin.getConfigManager().getConfig().getBoolean("options.debug.send-data")) plugin.getLogger().info("Setting custom entity data for " + modelEngineEntityData.getActiveModel().getBlueprint().getName());
 
         CustomEntitySpawnSynchronizer.sendAndSpawn(plugin, player, entityData.getEntity().getEntityId(), customIdentifier, delay, () -> {
+            if (entityData.getEntity().isDead() || !entityData.getViewers().contains(player)) return;
+
             entityData.getEntity().sendSpawnPacket(Collections.singletonList(player));
 
             plugin.getSchedulerPool().schedule(() -> {
